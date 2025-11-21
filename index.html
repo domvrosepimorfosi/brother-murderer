@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Φάκελος Υπόθεσης – Βιζυηνός, «Ποίος ήτον ο φονεύς του αδελφού μου»</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card-bg: #ffffff;
+      --accent: #7b1fa2;
+      --accent-soft: #e1bee7;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --border: #dddddd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), #512da8);
+      color: #ffffff;
+      padding: 1.4rem 1rem 1.6rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      text-align: center;
+    }
+
+    header .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    header p {
+      margin: 0.4rem auto 0;
+      font-size: 0.98rem;
+      max-width: 800px;
+    }
+
+    .logo {
+      height: 50px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.4rem auto 2.4rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+      padding: 1.3rem 1.1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(123, 31, 162, 0.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: #4a148c;
+    }
+
+    .card h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+      color: #4527a0;
+    }
+
+    .card p {
+      margin: 0.35rem 0;
+      font-size: 0.96rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #d1c4e9;
+      transition: all 0.2s ease;
+    }
+
+    .step-dot.active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(123, 31, 162, 0.35);
+      transition: background 0.2s ease, transform 0.1s ease,
+        box-shadow 0.1s ease;
+    }
+
+    button.secondary {
+      background: #eeeeee;
+      color: #333333;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    button.small {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 6px rgba(123, 31, 162, 0.35);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0.4rem;
+      min-height: 80px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.12);
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.12);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 0.4rem;
+    }
+
+    .section-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    footer {
+      padding: 0.8rem 1rem 1.4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    #print-summary {
+      display: none;
+      max-width: 800px;
+      margin: 1rem auto;
+      padding: 1rem;
+      font-family: "Times New Roman", Georgia, serif;
+      color: #000000;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #print-summary h2 {
+      font-size: 1.2rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    #print-summary h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+
+    #print-summary p {
+      margin: 0.2rem 0;
+      text-align: justify;
+      font-size: 0.95rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.25rem;
+      }
+      .card {
+        padding: 1.05rem 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="no-print">
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="logo">
+    <h1>Φάκελος Υπόθεσης – Βιζυηνός, «Ποίος ήτον ο φονεύς του αδελφού μου»</h1>
+  </div>
+  <p>
+    Νεολληνική Λογοτεχνία Β’ Λυκείου: Ανάλυση της μορφής της μητέρας,
+    της δικαιοσύνης και της εκδίκησης στο διήγημα του Γεωργίου Βιζυηνού.
+  </p>
+  <p><em>A case for Forensics</em></p>
+</header>
+
+<main class="no-print">
+  <div id="stepIndicator" class="step-indicator"></div>
+
+  <!-- Βήμα 1 – Στοιχεία ομάδας -->
+  <section class="card step active">
+    <h2>Βήμα 1: Στοιχεία Ομάδας</h2>
+    <label for="group-name">Όνομα ομάδας / τμήμα:</label>
+    <input type="text" id="group-name" placeholder="Π.χ. Ομάδα Α – Τμήμα Β2">
+
+    <label for="group-date">Ημερομηνία:</label>
+    <input type="date" id="group-date">
+
+    <div class="btn-row">
+      <span></span>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Εισαγωγή / πρώτη εικόνα -->
+  <section class="card step">
+    <h2>Βήμα 2: Άνοιγμα φακέλου – Πρώτη εικόνα για τη μητέρα</h2>
+    <p>
+      Πριν ξαναδούμε προσεκτικά το απόσπασμα, προσπάθησε να σχηματίσεις
+      την πρώτη σου εικόνα για τη μητέρα του διηγήματος. Στη συνέχεια
+      θα συγκρίνουμε αυτή την εικόνα με τα «στοιχεία» που θα βρούμε στο κείμενο.
+    </p>
+
+    <label for="initial-image">Πώς φαντάζεσαι τη μητέρα με βάση τον τίτλο της υπόθεσης;</label>
+    <textarea id="initial-image"
+      placeholder="Π.χ. Μητέρα που ταυτόχρονα αγαπά βαθιά το παιδί της και νιώθει εμμονική ανάγκη για εκδίκηση..."></textarea>
+
+    <label for="initial-words">Γράψε 3–4 λέξεις / επίθετα που της ταιριάζουν (πριν την ανάλυση):</label>
+    <textarea id="initial-words"
+      placeholder="Π.χ. τρυφερή, σκληρή, απελπισμένη, δίκαιη, άδικη, εμμονική..."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Κατανόηση αποσπάσματος -->
+  <section class="card step">
+    <h2>Βήμα 3: Κατανόηση αποσπάσματος – Τι συμβαίνει;</h2>
+    <p>
+      Έχοντας διαβάσει το απόσπασμα από το σχολικό βιβλίο,
+      προσπάθησε να συνοψίσεις με δικά σου λόγια τα βασικά γεγονότα
+      και τη θέση της μητέρας μέσα σε αυτά.
+    </p>
+
+    <label for="summary-text">Περίληψη αποσπάσματος (με δικά σου λόγια):</label>
+    <textarea id="summary-text"
+      placeholder="Σε 8–10 γραμμές περίπου, εξήγησε τι συμβαίνει στο απόσπασμα, ποιος μιλά, ποιος είναι ο ρόλος της μητέρας, τι αλλάζει με την εμφάνιση της Τουρκάλας και του Κιαμήλη κτλ."></textarea>
+
+    <label for="key-events">Κύρια γεγονότα / στιγμές-κλειδιά (σε σημεία):</label>
+    <textarea id="key-events"
+      placeholder="• ...&#10;• ...&#10;• ..."></textarea>
+
+    <p class="section-note">
+      Μπορείς να χρησιμοποιήσεις αυτά τα στοιχεία στη συνέχεια,
+      όταν θα χτίσουμε τον φάκελο Κατηγορίας και Υπεράσπισης.
+    </p>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Χτίζοντας το προφίλ της μητέρας ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Στοιχεία για τη μητέρα -->
+  <section class="card step">
+    <h2>Βήμα 4: Στοιχεία για τη μητέρα – Φιλανθρωπία & Εκδίκηση</h2>
+    <p>
+      Τώρα θα λειτουργήσεις σαν ερευνητής/τρια: συγκέντρωσε
+      όλα τα στοιχεία που δείχνουν τη μητέρα ως «αγαθή / φιλάνθρωπη»
+      και όλα όσα δείχνουν τη «σκληρή / εκδικητική» πλευρά της.
+    </p>
+
+    <div class="two-column">
+      <div>
+        <h3>Α. Στοιχεία φιλανθρωπίας / αγαθότητας</h3>
+        <p class="muted">
+          Σημείωσε σκηνές, φράσεις ή περιγραφές όπου η μητέρα φαίνεται
+          τρυφερή, φιλάνθρωπη, ευαίσθητη απέναντι στον πόνο των άλλων.
+        </p>
+        <label for="kindness-evidence">Τεκμήρια (με σύντομες αναφορές στο κείμενο):</label>
+        <textarea id="kindness-evidence"
+          placeholder="Π.χ. η σκηνή με τα δώρα στους φτωχούς, η στάση της απέναντι στον πόνο των άλλων, εκφράσεις που δείχνουν ευαισθησία..."></textarea>
+      </div>
+
+      <div>
+        <h3>Β. Στοιχεία σκληρότητας / εκδίκησης</h3>
+        <p class="muted">
+          Σημείωσε σκηνές, φράσεις ή περιγραφές όπου η μητέρα φαίνεται
+          σκληρή, αμείλικτη, προσηλωμένη στη βίαιη εκδίκηση.
+        </p>
+        <label for="revenge-evidence">Τεκμήρια (με σύντομες αναφορές στο κείμενο):</label>
+        <textarea id="revenge-evidence"
+          placeholder="Π.χ. η επιμονή της να δει τον φονιά κρεμασμένο, η φράση με το «σχοινί», η επίδραση που έχει πάνω της η ιδέα της εκδίκησης..."></textarea>
+      </div>
+    </div>
+
+    <label for="context-notes">Άλλα στοιχεία που επηρεάζουν την κρίση σου (αφηγητής, Τουρκάλα, Κιαμήλης, εποχή):</label>
+    <textarea id="context-notes"
+      placeholder="Π.χ. ο αφηγητής μιλά ως ενήλικος που θυμάται την παιδική του ηλικία, η παρουσία της Τουρκάλας, ο ρόλος του Κιαμήλη, τα ήθη της εποχής κτλ."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Φάκελος Κατηγορίας &amp; Υπεράσπισης ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Φάκελος Κατηγορίας & Υπεράσπισης -->
+  <section class="card step">
+    <h2>Βήμα 5: Φάκελος Κατηγορίας &amp; Φάκελος Υπεράσπισης (μητέρα)</h2>
+    <p>
+      Τώρα θα συνθέσεις, με βάση τα προηγούμενα βήματα, έναν
+      <strong>Φάκελο Κατηγορίας</strong> και έναν
+      <strong>Φάκελο Υπεράσπισης</strong> για τη μητέρα. Σκέψου ότι
+      δεν την «δικάζεις» ως πραγματικό πρόσωπο, αλλά προσπαθείς να
+      καταλάβεις πώς τη χτίζει λογοτεχνικά ο Βιζυηνός.
+    </p>
+
+    <div class="two-column">
+      <!-- Κατηγορία -->
+      <div>
+        <h3>Φάκελος Κατηγορίας</h3>
+        <p class="muted">
+          Ποιες είναι οι πιο σοβαρές κατηγορίες που θα μπορούσαν να
+          της αποδοθούν με βάση το κείμενο;
+        </p>
+
+        <label for="charges-main">Κύριες κατηγορίες (3–4 σύντομες φράσεις):</label>
+        <textarea id="charges-main"
+          placeholder="Π.χ. αδυνατεί να ξεχωρίσει τη δικαιοσύνη από την εκδίκηση, ασκεί ψυχολογική πίεση στα παιδιά της, εγκλωβίζεται στην ιδέα του φονιά..."></textarea>
+
+        <label for="charges-evidence">Κύρια τεκμήρια (γεγονότα &amp; φράσεις από το κείμενο):</label>
+        <textarea id="charges-evidence"
+          placeholder="Σημείωσε συγκεκριμένα αποσπάσματα ή σκηνές που στηρίζουν τις κατηγορίες."></textarea>
+
+        <label for="charges-notes">Σχόλια / παρατηρήσεις ομάδας Κατηγορίας:</label>
+        <textarea id="charges-notes"
+          placeholder="Π.χ. ποια κατηγορία θεωρείτε πιο σοβαρή; τι ρόλο παίζει ο πόνος της στο να γίνει τόσο σκληρή;"></textarea>
+      </div>
+
+      <!-- Υπεράσπιση -->
+      <div>
+        <h3>Φάκελος Υπεράσπισης</h3>
+        <p class="muted">
+          Πώς θα μπορούσε κάποιος να την υπερασπιστεί, λαμβάνοντας υπόψη
+          τον ψυχικό της πόνο, την εποχή και τις συνθήκες;
+        </p>
+
+        <label for="defense-main">Κύρια επιχειρήματα υπεράσπισης (3–4 σύντομες φράσεις):</label>
+        <textarea id="defense-main"
+          placeholder="Π.χ. η στάση της πηγάζει από ακραίο μητρικό πένθος, αντιδρά με τα μέτρα της εποχής της, δεν παύει να είναι βαθιά φιλάνθρωπη σε άλλα επίπεδα..."></textarea>
+
+        <label for="defense-evidence">Κύρια τεκμήρια (γεγονότα &amp; φράσεις από το κείμενο):</label>
+        <textarea id="defense-evidence"
+          placeholder="Σημείωσε αποσπάσματα ή σκηνές που δείχνουν τη φιλανθρωπία, την ανθρωπιά, την ευαισθησία της."></textarea>
+
+        <label for="defense-notes">Σχόλια / παρατηρήσεις ομάδας Υπεράσπισης:</label>
+        <textarea id="defense-notes"
+          placeholder="Π.χ. σε ποια σημεία νιώθετε συμπόνια; τι θα λέγατε σε έναν «κατήγορο» για να τον κάνετε να την καταλάβει;"></textarea>
+      </div>
+    </div>
+
+    <p class="section-note">
+      Μπορείτε να χρησιμοποιήσετε αυτό το βήμα ως βάση για μια
+      προφορική «ακρόαση» στην τάξη (παρουσίαση φακέλου Κατηγορίας &amp; Υπεράσπισης).
+    </p>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="small secondary" type="button" onclick="printCaseFile()">🖨️ Εκτύπωση φακέλου υπόθεσης</button>
+        <button type="button" data-next>Πόρισμα Επιτροπής ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Πόρισμα Επιτροπής & αναστοχασμός -->
+  <section class="card step">
+    <h2>Βήμα 6: Πόρισμα Επιτροπής &amp; αναστοχασμός</h2>
+    <p>
+      Τώρα γράψε το τελικό σου πόρισμα. Προσπάθησε να αποφύγεις
+      τις απλοποιήσεις τύπου «καλή» ή «κακή» μητέρα και
+      δείξε τη σύνθετη εικόνα που διαμορφώθηκε από τα στοιχεία.
+    </p>
+
+    <label for="verdict-positives">Θετικά / κατανοητά στοιχεία της στάσης της:</label>
+    <textarea id="verdict-positives"
+      placeholder="Π.χ. το βάθος της αγάπης της, η αίσθηση αδικίας, η πίστη της σε μια μορφή δικαιοσύνης..."></textarea>
+
+    <label for="verdict-negatives">Αρνητικά / επικίνδυνα στοιχεία της στάσης της:</label>
+    <textarea id="verdict-negatives"
+      placeholder="Π.χ. η εμμονή με τη βίαιη εκδίκηση, η πίεση στα παιδιά, η αδυναμία αποδοχής της απώλειας..."></textarea>
+
+    <label for="verdict-final">Τελικό πόρισμα Επιτροπής (10–15 σειρές):</label>
+    <textarea id="verdict-final"
+      placeholder="Συνδύασε τα επιχειρήματα κατηγορίας και υπεράσπισης και διατύπωσε τη δική σου, τεκμηριωμένη κρίση για τη μητέρα."></textarea>
+
+    <label for="reflection-change">Πώς άλλαξε η πρώτη σου εικόνα για τη μητέρα (σε σχέση με το Βήμα 2);</label>
+    <textarea id="reflection-change"
+      placeholder="Σύγκρινε τι έγραφες στην αρχή και τι πιστεύεις τώρα. Τι προσέχεις διαφορετικά μετά τη μελέτη των «στοιχείων»;"></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="small" type="button" onclick="printFinalReport()">🖨️ Εκτύπωση τελικού πορίσματος</button>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<!-- Περιοχή καθαρής εκτύπωσης -->
+<div id="print-summary"></div>
+
+<script>
+  // --- Βοηθητικές συναρτήσεις για απόδραση HTML & format ---
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatTextArea(id) {
+    const el = document.getElementById(id);
+    if (!el) return "";
+    const value = el.value.trim();
+    if (!value) return "";
+    return escapeHtml(value).replace(/\n/g, "<br>");
+  }
+
+  function getInputValue(id) {
+    const el = document.getElementById(id);
+    if (!el) return "";
+    return el.value.trim();
+  }
+
+  function formatDateDMY(value) {
+    if (!value) return "";
+    const parts = value.split("-");
+    if (parts.length !== 3) return "";
+    const [y, m, d] = parts;
+    if (!y || !m || !d) return "";
+    return d + "-" + m + "-" + y;
+  }
+
+  // --- Πλοήγηση βημάτων ---
+  document.addEventListener("DOMContentLoaded", () => {
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const stepIndicator = document.getElementById("stepIndicator");
+    let currentStep = 0;
+
+    function buildStepDots() {
+      stepIndicator.innerHTML = "";
+      steps.forEach((_, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "step-dot" + (idx === 0 ? " active" : "");
+        stepIndicator.appendChild(dot);
+      });
+    }
+
+    function updateStepDots() {
+      const dots = stepIndicator.querySelectorAll(".step-dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentStep);
+      });
+    }
+
+    function showStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+      });
+      currentStep = index;
+      updateStepDots();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep < steps.length - 1) {
+          showStep(currentStep + 1);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep > 0) {
+          showStep(currentStep - 1);
+        }
+      });
+    });
+
+    buildStepDots();
+    showStep(0);
+  });
+
+  // --- Εκτύπωση: Φάκελος υπόθεσης (Βήματα 1–5) ---
+  function printCaseFile() {
+    const container = document.getElementById("print-summary");
+    if (!container) return;
+
+    let html = "";
+    html += "<h1>Φάκελος Υπόθεσης – Βιζυηνός, «Ποίος ήτον ο φονεύς του αδελφού μου»</h1>";
+    html += "<p><strong>Β’ Λυκείου – Νεοελληνική Λογοτεχνία</strong></p>";
+
+    const groupNameRaw = getInputValue("group-name");
+    const groupDateRaw = getInputValue("group-date");
+    const groupName = groupNameRaw ? escapeHtml(groupNameRaw) : "";
+    const groupDate = formatDateDMY(groupDateRaw);
+
+    if (groupName || groupDate) {
+      html += "<p>";
+      if (groupName) {
+        html += "<strong>Ομάδα:</strong> " + groupName;
+      }
+      if (groupDate) {
+        if (groupName) html += " &nbsp; ";
+        html += "<strong>Ημερομηνία:</strong> " + groupDate;
+      }
+      html += "</p>";
+    }
+
+    // Α. Πρώτη εικόνα
+    const initialImg = formatTextArea("initial-image");
+    const initialWords = formatTextArea("initial-words");
+    if (initialImg || initialWords) {
+      html += "<h2>Α. Πρώτη εικόνα για τη μητέρα</h2>";
+      if (initialImg) {
+        html += "<h3>Περιγραφή</h3><p>" + initialImg + "</p>";
+      }
+      if (initialWords) {
+        html += "<h3>Λέξεις / επίθετα</h3><p>" + initialWords + "</p>";
+      }
+    }
+
+    // Β. Κατανόηση αποσπάσματος
+    const summary = formatTextArea("summary-text");
+    const events = formatTextArea("key-events");
+    if (summary || events) {
+      html += "<h2>Β. Κατανόηση αποσπάσματος</h2>";
+      if (summary) {
+        html += "<h3>Περίληψη</h3><p>" + summary + "</p>";
+      }
+      if (events) {
+        html += "<h3>Κύρια γεγονότα</h3><p>" + events + "</p>";
+      }
+    }
+
+    // Γ. Στοιχεία για τη μητέρα
+    const kindness = formatTextArea("kindness-evidence");
+    const revenge = formatTextArea("revenge-evidence");
+    const context = formatTextArea("context-notes");
+    if (kindness || revenge || context) {
+      html += "<h2>Γ. Στοιχεία για τη μητέρα</h2>";
+      if (kindness) {
+        html += "<h3>Στοιχεία φιλανθρωπίας / αγαθότητας</h3><p>" + kindness + "</p>";
+      }
+      if (revenge) {
+        html += "<h3>Στοιχεία σκληρότητας / εκδίκησης</h3><p>" + revenge + "</p>";
+      }
+      if (context) {
+        html += "<h3>Άλλοι παράγοντες (αφηγητής, Τουρκάλα, Κιαμήλης, εποχή)</h3><p>" + context + "</p>";
+      }
+    }
+
+    // Δ. Φάκελος Κατηγορίας
+    const cMain = formatTextArea("charges-main");
+    const cEv = formatTextArea("charges-evidence");
+    const cNotes = formatTextArea("charges-notes");
+    if (cMain || cEv || cNotes) {
+      html += "<h2>Δ. Φάκελος Κατηγορίας</h2>";
+      if (cMain) {
+        html += "<h3>Κύριες κατηγορίες</h3><p>" + cMain + "</p>";
+      }
+      if (cEv) {
+        html += "<h3>Κύρια τεκμήρια</h3><p>" + cEv + "</p>";
+      }
+      if (cNotes) {
+        html += "<h3>Σχόλια / παρατηρήσεις</h3><p>" + cNotes + "</p>";
+      }
+    }
+
+    // Ε. Φάκελος Υπεράσπισης
+    const dMain = formatTextArea("defense-main");
+    const dEv = formatTextArea("defense-evidence");
+    const dNotes = formatTextArea("defense-notes");
+    if (dMain || dEv || dNotes) {
+      html += "<h2>Ε. Φάκελος Υπεράσπισης</h2>";
+      if (dMain) {
+        html += "<h3>Κύρια επιχειρήματα</h3><p>" + dMain + "</p>";
+      }
+      if (dEv) {
+        html += "<h3>Κύρια τεκμήρια</h3><p>" + dEv + "</p>";
+      }
+      if (dNotes) {
+        html += "<h3>Σχόλια / παρατηρήσεις</h3><p>" + dNotes + "</p>";
+      }
+    }
+
+    if (!html) {
+      html = "<p>Δεν έχουν καταγραφεί ακόμη στοιχεία για τον φάκελο.</p>";
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Εκτύπωση: Τελικό πόρισμα (Βήμα 6) ---
+  function printFinalReport() {
+    const container = document.getElementById("print-summary");
+    if (!container) return;
+
+    let html = "";
+    html += "<h1>Πόρισμα Επιτροπής – Βιζυηνός, «Ποίος ήτον ο φονεύς του αδελφού μου»</h1>";
+    html += "<p><strong>Β’ Λυκείου – Νεοελληνική Λογοτεχνία</strong></p>";
+
+    const groupNameRaw = getInputValue("group-name");
+    const groupDateRaw = getInputValue("group-date");
+    const groupName = groupNameRaw ? escapeHtml(groupNameRaw) : "";
+    const groupDate = formatDateDMY(groupDateRaw);
+
+    if (groupName || groupDate) {
+      html += "<p>";
+      if (groupName) {
+        html += "<strong>Ομάδα:</strong> " + groupName;
+      }
+      if (groupDate) {
+        if (groupName) html += " &nbsp; ";
+        html += "<strong>Ημερομηνία:</strong> " + groupDate;
+      }
+      html += "</p>";
+    }
+
+    const pos = formatTextArea("verdict-positives");
+    const neg = formatTextArea("verdict-negatives");
+    const fin = formatTextArea("verdict-final");
+    const refl = formatTextArea("reflection-change");
+
+    if (pos) {
+      html += "<h2>Θετικά / κατανοητά στοιχεία στάσης</h2><p>" + pos + "</p>";
+    }
+    if (neg) {
+      html += "<h2>Αρνητικά / επικίνδυνα στοιχεία στάσης</h2><p>" + neg + "</p>";
+    }
+    if (fin) {
+      html += "<h2>Τελικό πόρισμα Επιτροπής</h2><p>" + fin + "</p>";
+    }
+    if (refl) {
+      html += "<h2>Αναστοχασμός – Αλλαγή εικόνας</h2><p>" + refl + "</p>";
+    }
+
+    if (!pos && !neg && !fin && !refl) {
+      html += "<p>Δεν έχει συμπληρωθεί ακόμη το τελικό πόρισμα.</p>";
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+</script>
+</body>
+</html>
